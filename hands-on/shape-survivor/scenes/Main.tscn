@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://ff836e6oe1q5" path="res://scripts/Background.gd" id="2_rvslj"]
 [ext_resource type="Script" uid="uid://dy46injsbik4a" path="res://scripts/EnemySpawner.gd" id="3_rarhs"]
 [ext_resource type="PackedScene" uid="uid://bhtdv6xpnpgkt" path="res://scenes/Enemy.tscn" id="4_vcsgt"]
+[ext_resource type="PackedScene" uid="uid://bfgh4y2vod0ci" path="res://scenes/EnemyTank.tscn" id="6_c01mt"]
 
 [node name="Main" type="Node2D" unique_id=51858551]
 script = ExtResource("1_vcsgt")
@@ -18,6 +19,7 @@ position = Vector2(1000, 1000)
 [node name="EnemySpawner" type="Node2D" parent="." unique_id=1963351756]
 script = ExtResource("3_rarhs")
 enemy_scene = ExtResource("4_vcsgt")
+enemy_tank_scene = ExtResource("6_c01mt")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=642019591]
 

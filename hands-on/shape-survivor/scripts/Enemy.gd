@@ -1,8 +1,12 @@
 extends CharacterBody2D
 
+enum Shape { TRIANGLE, SQUARE }
+
 @export var speed: float = 90.0
 @export var max_health: int = 2
 @export var exp_gem_scene: PackedScene
+@export var shape: Shape = Shape.TRIANGLE
+@export var color: Color = Color(1.0, 0.62, 0.72)
 
 var _target: Node2D
 var health: int
@@ -46,8 +50,12 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 		_die()
 
 func _draw() -> void:
-	var points := PackedVector2Array([Vector2(0, -14), Vector2(12, 10), Vector2(-12, 10)])
-	draw_colored_polygon(points, Color(1.0, 0.62, 0.72))
+	match shape:
+		Shape.TRIANGLE:
+			var points := PackedVector2Array([Vector2(0, -14), Vector2(12, 10), Vector2(-12, 10)])
+			draw_colored_polygon(points, color)
+		Shape.SQUARE:
+			draw_rect(Rect2(-16, -16, 32, 32), color)
 
 func _physics_process(_delta: float) -> void:
 	if is_instance_valid(_target):
