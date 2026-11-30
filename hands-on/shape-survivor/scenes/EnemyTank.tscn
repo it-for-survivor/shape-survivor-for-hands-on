@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bfgh4y2vod0ci"]
+
+[ext_resource type="Script" uid="uid://y5hytld1itgd" path="res://scripts/Enemy.gd" id="1_wmqtm"]
+[ext_resource type="PackedScene" uid="uid://bgp86ag0pekug" path="res://scenes/ExpGem.tscn" id="2_2ijw2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_miwry"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_inm2p"]
+size = Vector2(32, 32)
+
+[node name="EnemyTank" type="CharacterBody2D" unique_id=1836195947]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_wmqtm")
+speed = 50.0
+max_health = 6
+exp_gem_scene = ExtResource("2_2ijw2")
+shape = 1
+color = Color(1, 0.75, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1341747080]
+shape = SubResource("RectangleShape2D_miwry")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1630701825]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1417273058]
+shape = SubResource("RectangleShape2D_inm2p")
