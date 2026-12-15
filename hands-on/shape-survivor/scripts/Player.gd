@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 signal died
 signal leveled_up
+signal damaged
 signal health_changed(current: int, max_value: int)
 signal exp_changed(current: int, required: int)
 
@@ -20,11 +21,15 @@ func _ready() -> void:
 	health_changed.emit(health, max_health)
 	exp_changed.emit(exp, exp_to_next_level)
 	($CollisionShape2D.shape as CircleShape2D).radius = radius
+	# ワールドサイズの定義箇所をGame.WORLD_SIZEに一本化する
+	$Camera2D.limit_right = int(Game.WORLD_SIZE.x)
+	$Camera2D.limit_bottom = int(Game.WORLD_SIZE.y)
 
 func _draw() -> void:
 	draw_circle(Vector2.ZERO, radius, Color.WHITE)
 
 func take_damage(amount: int) -> void:
+	damaged.emit()
 	health -= amount
 	if health <= 0:
 		health = 0

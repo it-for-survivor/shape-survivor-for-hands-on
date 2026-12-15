@@ -1,7 +1,9 @@
 extends Node2D
 
 @onready var player: Node2D = $Player
+@onready var camera: Camera2D = $Player/Camera2D
 @onready var hud: Control = $UI/HUD
+@onready var damage_flash: ColorRect = $UI/DamageFlash
 @onready var start_screen: Control = $UI/StartScreen
 @onready var start_button: Button = $UI/StartScreen/VBoxContainer/StartButton
 @onready var game_over_panel: Control = $UI/GameOverPanel
@@ -17,6 +19,7 @@ var survival_time: float = 0.0
 func _ready() -> void:
 	player.died.connect(_on_player_died)
 	player.leveled_up.connect(_on_player_leveled_up)
+	player.damaged.connect(_on_player_damaged)
 	speed_button.pressed.connect(_on_upgrade_chosen.bind("speed"))
 	fire_rate_button.pressed.connect(_on_upgrade_chosen.bind("fire_rate"))
 	max_health_button.pressed.connect(_on_upgrade_chosen.bind("max_health"))
@@ -34,6 +37,12 @@ func _on_start_pressed() -> void:
 	start_screen.visible = false
 	get_tree().paused = false
 
+func _on_player_damaged() -> void:
+	camera.shake(6.0)
+	damage_flash.modulate.a = 1.0
+	var tween := create_tween()
+	tween.tween_property(damage_flash, "modulate:a", 0.0, 0.3)
+	
 func _on_player_died() -> void:
 	game_over_time_label.text = "生存時間: %s" % _format_time(survival_time)
 	game_over_panel.visible = true
